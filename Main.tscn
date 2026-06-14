@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://deevlsw3x5nh4"]
+
+[ext_resource type="Script" uid="uid://cb17opmcp6sg1" path="res://Scripts/Network/NetworkManager.cs" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://u0yca1mlhw7d" path="res://Player.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://cj4c4763obojw" path="res://Scripts/UI/MainMenu.cs" id="3_r0du0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+albedo_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cm0pq"]
+
+[sub_resource type="Sky" id="Sky_fos0i"]
+sky_material = SubResource("ProceduralSkyMaterial_cm0pq")
+
+[sub_resource type="Environment" id="Environment_3dxm6"]
+background_mode = 2
+sky = SubResource("Sky_fos0i")
+
+[node name="main" type="Node" unique_id=315175967]
+
+[node name="NetworkManager" type="Node" parent="." unique_id=84367877]
+script = ExtResource("1_glv2v")
+PlayerScene = ExtResource("2_uu6xs")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="NetworkManager" unique_id=1592865646]
+_spawnable_scenes = PackedStringArray("uid://u0yca1mlhw7d")
+spawn_path = NodePath("..")
+
+[node name="MainMenu" type="Control" parent="." unique_id=32958189 node_paths=PackedStringArray("NetworkManagerNode")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_r0du0")
+NetworkManagerNode = NodePath("../NetworkManager")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=1999480608]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HostButton" type="Button" parent="MainMenu/VBoxContainer" unique_id=231478359]
+layout_mode = 2
+text = "\"Host Game\""
+
+[node name="JoinButton" type="Button" parent="MainMenu/VBoxContainer" unique_id=1561938052]
+layout_mode = 2
+text = "\"Join Game\""
+
+[node name="IPLineEdit" type="LineEdit" parent="MainMenu/VBoxContainer" unique_id=1270663885]
+layout_mode = 2
+placeholder_text = "\"Enter IP (Default: 127.0.0.1)\""
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1963537957]
+use_collision = true
+size = Vector3(30, 1, 30)
+material = SubResource("StandardMaterial3D_r0du0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1797284092]
+transform = Transform3D(0.64967346, 0.7602133, -3.7430546e-08, -0.74776965, 0.6390393, 0.18019292, 0.13698474, -0.117066294, 0.9836314, 0, 1.185307, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2136546629]
+environment = SubResource("Environment_3dxm6")
