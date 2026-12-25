@@ -1,14 +1,52 @@
-# 🎮 Godot 4 C# 3D Multiplayer Game Template (Backrooms Together)
+<p align="center">
+  <img src="icon.svg" alt="Backrooms Together Godot 4 icon" width="80" />
+</p>
 
-![Godot Engine](https://img.shields.io/badge/Godot-v4.6--stable-blue?logo=godotengine&logoColor=white)
-![Language](https://img.shields.io/badge/Language-C%23%20%2F%20.NET-purple?logo=dotnet&logoColor=white)
-![Physics](https://img.shields.io/badge/Physics-Jolt%20Physics-orange)
-![Renderer](https://img.shields.io/badge/Renderer-Forward%2B-green)
-![License](https://img.shields.io/badge/License-MIT-brightgreen)
+<h1 align="center">Godot 4 C# 3D Multiplayer Template (Backrooms Together)</h1>
 
-一個基於 **Godot 4 (C# / .NET)** 開發的高效能 **3D 多人連線遊戲通用模板**。本專案以經典的恐怖探索（Backrooms 氛圍）為原型，構建了完整且可擴充的第一人稱多人連線遊戲基礎架構，非常適合做為製作 3D 多人合作/生存/探索類遊戲的開箱即用模板。
+<p align="center">
+  <strong>Clean, Extensible 3D First-Person Multiplayer Starter Built with Godot 4 (C# / .NET), ENet &amp; Jolt Physics</strong><br />
+  基於 Godot 4 (C# / .NET)、ENet 與 Jolt Physics 打造的可擴充 3D 第一人稱多人連線遊戲模板
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Godot-4.6--stable-478CBF.svg?style=flat-square&logo=godotengine&logoColor=white" alt="Godot 4" />
+  <img src="https://img.shields.io/badge/Language-C%23%20%2F%20.NET%208-512BD4.svg?style=flat-square&logo=dotnet&logoColor=white" alt="C# .NET" />
+  <img src="https://img.shields.io/badge/Physics-Jolt%20Physics-orange.svg?style=flat-square" alt="Jolt Physics" />
+  <img src="https://img.shields.io/badge/Renderer-Forward%2B-2ea043.svg?style=flat-square" alt="Forward+" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-brightgreen.svg?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <a href="#-english">English</a> · <a href="#-繁體中文">繁體中文</a> · <a href="#️-開發環境與快速開始-quick-start">Quick Start</a>
+</p>
 
 ---
+
+## 🇺🇸 English
+
+### Overview
+
+**Backrooms Together (`multiplayer_godot`)** is a lightweight, modular **Godot 4 (C# / .NET)** starter template for 3D first-person co-op, horror, or exploration multiplayer games.
+
+- **High-Level ENet Multiplayer**: Host/Client peer setup via `ENetMultiplayerPeer`, dynamic spawning with `MultiplayerSpawner`, authoritative transform/head-rotation sync via `MultiplayerSynchronizer`, and clean disconnect teardown.
+- **FPS Controller & Authority Isolation**: Smooth WASD + Sprint + Jump movement, clamped pitch/yaw look, local mesh hiding (visible to remote peers), void-fall protection during map load, and authoritative flashlight/battery controls (`SpotLight3D`).
+- **Modern Engine Defaults**: Configured out of the box with **Jolt Physics (3D)** and the **Forward+** renderer.
+
+### Quick Start
+
+1. Install [Godot Engine 4.6+ (.NET / C# edition)](https://godotengine.org/) and [.NET 8.0 SDK](https://dotnet.microsoft.com/download).
+2. Clone and import `project.godot`:
+   ```bash
+   git clone https://github.com/Uyen666/multiplayer_godot.git
+   ```
+3. To test multiplayer locally, choose **Debug → Run Multiple Instances → Run 2 Instances**, click **Host Game** in Window 1, and **Join Game** (`127.0.0.1`) in Window 2.
+
+---
+
+## 🇹🇼 繁體中文
+
+一個基於 **Godot 4 (C# / .NET)** 開發的高效能 **3D 多人連線遊戲通用模板**。本專案以經典恐怖探索（Backrooms 氛圍）為原型，構建了完整且可擴充的第一人稱多人連線基礎架構。
 
 ## ✨ 核心功能 (Features)
 
@@ -77,15 +115,15 @@ backrooms-together/
 ## 🛠️ 開發環境與快速開始 (Quick Start)
 
 ### 需求條件 (Prerequisites)
-- [Godot Engine 4.6+](https://godotengine.org/) (**C# / .NET 0** 版本)
+- [Godot Engine 4.6+](https://godotengine.org/) (**C# / .NET** 版本)
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download) 或更新版本
 
 ### 執行與測試 (Running the Project)
 
 1. **複製專案 (Clone repository)**
    ```bash
-   git clone https://github.com/your-username/backrooms-together.git
-   cd backrooms-together
+   git clone https://github.com/Uyen666/multiplayer_godot.git
+   cd multiplayer_godot
    ```
 2. **使用 Godot 開啟專案**
    - 開啟 Godot Engine，點擊 `Import` 並選擇 `project.godot`。
